@@ -34,7 +34,7 @@
 <iframe id="app" allow="camera; microphone; clipboard-read; clipboard-write" title="Planta Salimer"></iframe>
 <script>
   // Pega aquí la dirección de la app (la que termina en /exec), entre las comillas:
-  var APP = 'https://script.google.com/macros/s/AKfycbx5xmaEppQ6gihuOEO9PwyfjL_UYWUjAHjb3Ue_L4UyT8woeNf-OvsX-2GyqdzDyuCy/exec';
+  var APP = 'PEGA_AQUI_LA_DIRECCION_EXEC';
   var f = document.getElementById('app'), c = document.getElementById('carga');
   function cargar() { c.classList.remove('fuera'); f.src = APP + (APP.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now(); }
   // La app tarda un poco más que el marco en pintarse: se deja el logo un momento más.
