@@ -18,12 +18,13 @@
   #carga img{height:120px;width:auto}
   #carga div{font-size:17px;font-weight:600;opacity:.7}
   #carga.fuera{opacity:0;pointer-events:none}
-  #cam{position:fixed;inset:0;z-index:5;background:#000;display:none;flex-direction:column}
-  #cam.on{display:flex}
-  #cam video{flex:1;min-height:0;width:100%;object-fit:cover}
+  #cam{position:fixed;inset:0;z-index:5;background:#000;display:none}
+  #cam.on{display:block}
+  #cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
+  #cam video.listo{opacity:1}
   #marco{position:absolute;left:50%;top:42%;width:64vmin;height:64vmin;transform:translate(-50%,-50%);border:4px solid #fff;border-radius:18px;box-shadow:0 0 0 100vmax rgba(0,0,0,.45);pointer-events:none}
   #marco.ok{border-color:#2ECC71}
-  #pie{display:flex;flex-direction:column;gap:12px;padding:16px 16px calc(22px + env(safe-area-inset-bottom,0px));background:#000;color:#fff;text-align:center;font:600 17px -apple-system,Roboto,sans-serif}
+  #pie{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:12px;padding:16px 16px calc(22px + env(safe-area-inset-bottom,0px));background:#000;color:#fff;text-align:center;font:600 17px -apple-system,Roboto,sans-serif}
   #pie button{padding:16px;border:0;border-radius:14px;font:700 17px -apple-system,Roboto,sans-serif;background:#fff;color:#08085A}
 </style>
 </head>
@@ -33,7 +34,7 @@
 <iframe id="app" allow="camera; microphone; clipboard-read; clipboard-write" title="Planta Salimer"></iframe>
 <script>
   // Pega aquí la dirección de la app (la que termina en /exec), entre las comillas:
-  var APP = 'https://script.google.com/macros/s/AKfycbx5xmaEppQ6gihuOEO9PwyfjL_UYWUjAHjb3Ue_L4UyT8woeNf-OvsX-2GyqdzDyuCy/exec';
+  var APP = 'PEGA_AQUI_LA_DIRECCION_EXEC';
   var f = document.getElementById('app'), c = document.getElementById('carga');
   function cargar() { c.classList.remove('fuera'); f.src = APP + (APP.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now(); }
   // La app tarda un poco más que el marco en pintarse: se deja el logo un momento más.
@@ -53,9 +54,11 @@
   }
   function cerrarCamara(v) {
     vivo = false; if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); stream = null;
-    cam.classList.remove('on'); document.getElementById('marco').className = '';
+    cam.classList.remove('on'); document.getElementById('marco').className = ''; vid.classList.remove('listo'); vid.srcObject = null;
     if (destino) destino.postMessage({ t: 'planta-qr', v: v || '' }, '*'); destino = null;
   }
+  // El vídeo se enseña solo cuando ya tiene imagen, para que no aparezca primero en pequeño.
+  vid.addEventListener('playing', function () { vid.classList.add('listo'); });
   document.getElementById('camX').onclick = function () { cerrarCamara(''); };
   function abrirCamara(src) {
     destino = src; vivo = true; cam.classList.add('on');
