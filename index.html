@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planta Salimer</title>
+<meta name="apple-mobile-web-app-title" content="Planta">
+<link rel="apple-touch-icon" href="icono.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icono.png">
+<meta name="theme-color" content="#08085A">
+<style>
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#F5F5F7;font-family:-apple-system,Roboto,sans-serif;color:#08085A}
+  img{width:96px;height:96px;border-radius:22px}
+  a{background:#08085A;color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:14px 22px;border-radius:14px}
+</style>
+</head>
+<body>
+<img src="icono.png" alt="">
+<p id="txt" style="margin:0 24px;text-align:center;font-size:17px;line-height:1.4">Ahora pulsa Compartir y luego <b>Añadir a pantalla de inicio</b>.</p>
+<a id="ir" href="#">Abrir la app</a>
+<script>
+  // Pega aquí la dirección de la app (la que termina en /exec), entre las comillas:
+  var APP = 'PEGA_AQUI_LA_DIRECCION_EXEC';
+  document.getElementById('ir').href = APP;
+  if (location.search.indexOf('abrir') >= 0) {
+    // Abierta desde el icono de inicio: salta directamente a la app.
+    document.getElementById('txt').textContent = 'Abriendo…';
+    if (APP.indexOf('http') === 0) location.replace(APP);
+  } else {
+    // Primera visita: deja la dirección preparada para que el icono abra la app directamente.
+    history.replaceState(null, '', location.pathname + '?abrir=1');
+  }
+</script>
+</body>
+</html>
